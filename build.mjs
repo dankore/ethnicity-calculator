@@ -12,6 +12,9 @@ mkdirSync(out);
 for (const entry of ['.well-known', 'icons', 'images', 'vendor', 'robots.txt', 'sitemap.xml', 'stylesheet.xsl', 'ads.txt', 'ethnic-makeup-seo-image.jpg']) {
   cpSync(entry, `${out}/${entry}`, { recursive: true });
 }
+// Root copies so crawlers/browsers that request /favicon.ico and /manifest.json do not 404.
+cpSync('icons/favicon.ico', `${out}/favicon.ico`);
+cpSync('icons/manifest.json', `${out}/manifest.json`);
 
 const css = new CleanCSS({ level: 2 }).minify(readFileSync('styles.css', 'utf8'));
 if (css.errors.length) throw new Error(css.errors.join('\n'));
@@ -34,7 +37,12 @@ for (const page of pages) {
   });
   html = html
     .replace('<link rel="stylesheet" href="/styles.css" />', () => `<style>${css.styles}</style>`)
-    .replace(/src="\/?script\.js"/, `src="/${jsName}"`);
+    .replace(/src="\/?script\.js"/, `src="/${jsName}"`)
+    // Keep Cloudflare from rewriting mailto → /cdn-cgi/l/email-protection (Ahrefs 404s).
+    .replace(
+      /<a\b([^>]*\bhref="mailto:[^"]*"[^>]*)>([\s\S]*?)<\/a>/gi,
+      '<!--email_off--><a$1>$2</a><!--email_on-->',
+    );
   if (!html.includes('<style>') || !html.includes(jsName)) throw new Error(`${page}: asset placeholders not found`);
   writeFileSync(`${out}/${page}`, html);
 }

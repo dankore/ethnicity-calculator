@@ -23,7 +23,7 @@
   "appVersionCode": 3,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://ethnicity-calculator.dankoresoft.com/icons/manifest.json",
+  "webManifestUrl": "https://ethnicity-calculator.dankoresoft.com/manifest.json",
   "fallbackType": "customtabs",
   "features": {},
   "alphaDependencies": {
