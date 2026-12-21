@@ -1163,7 +1163,13 @@ button {
 
 @media (min-width: 800px) {
   .steps {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -1240,6 +1246,33 @@ button {
 
 .example-intro {
   grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.weights {
+  margin-top: 20px;
+  padding: 24px;
+}
+
+.weights h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.weights ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 12px;
+}
+
+.weights li {
+  font-weight: 700;
+}
+
+.weights p,
+.half-parent {
+  margin-top: 12px;
   color: var(--muted);
 }
 
